@@ -1,1 +1,1365 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<h<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پرسشنامه استودیوی برنامه گفتگومحور</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#1F4E79;
+    --primary-light:#2E75B6;
+    --primary-soft:#E8F1F9;
+    --bg:#f4f6fa;
+    --card:#ffffff;
+    --border:#e2e8f0;
+    --text:#1a202c;
+    --muted:#64748b;
+    --success:#38a169;
+    --warning:#d69e2e;
+    --danger:#e53e3e;
+    --radius:12px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Vazirmatn',Tahoma,Arial,sans-serif;
+    direction:rtl;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.75;
+    font-size:15px;
+    padding-bottom:90px;
+  }
+  .container{max-width:1100px;margin:0 auto;padding:24px 16px;}
 
+  /* Header */
+  .page-header{
+    background:linear-gradient(135deg,var(--primary) 0%,var(--primary-light) 100%);
+    color:#fff;
+    padding:28px 24px;
+    border-radius:var(--radius);
+    margin-bottom:20px;
+    box-shadow:0 4px 20px rgba(31,78,121,.15);
+  }
+  .page-header h1{margin:0 0 8px;font-size:22px;font-weight:700;}
+  .page-header p{margin:0;opacity:.9;font-size:14px;}
+  .page-header .meta{margin-top:12px;font-size:12.5px;opacity:.85;}
+
+  /* Note */
+  .note{
+    background:#fffbea;border:1px solid #f6e05e;color:#744210;
+    padding:12px 16px;border-radius:10px;margin-bottom:20px;font-size:13.5px;
+  }
+  .note strong{color:#5c3d07;}
+
+  /* Progress */
+  .progress-wrap{
+    background:var(--card);border-radius:var(--radius);padding:16px 20px;
+    margin-bottom:20px;box-shadow:0 1px 4px rgba(0,0,0,.05);
+    position:sticky;top:12px;z-index:50;
+  }
+  .progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:13px;color:var(--muted);}
+  .progress-top b{color:var(--primary);font-size:15px;}
+  .progress-bar{height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden;}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--primary-light));width:0%;transition:width .3s ease;}
+
+  /* Section */
+  .section{
+    background:var(--card);border-radius:var(--radius);padding:22px 24px;
+    margin-bottom:18px;box-shadow:0 1px 4px rgba(0,0,0,.05);
+    border:1px solid var(--border);
+  }
+  .section h2{
+    margin:0 0 18px;font-size:17px;font-weight:700;color:var(--primary);
+    padding-bottom:10px;border-bottom:2px solid var(--primary-soft);
+    display:flex;align-items:center;gap:8px;
+  }
+  .section h2::before{content:'';display:inline-block;width:4px;height:20px;background:var(--primary-light);border-radius:2px;}
+
+  /* Question */
+  .question{margin-bottom:18px;padding-bottom:18px;border-bottom:1px dashed var(--border);}
+  .question:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+  .q-label{display:block;font-weight:500;margin-bottom:8px;font-size:14px;color:var(--text);}
+  .q-label .qnum{color:var(--primary-light);font-weight:700;margin-left:6px;}
+  input[type=text],input[type=number],input[type=date],textarea,select{
+    width:100%;padding:10px 12px;border:1.5px solid var(--border);
+    border-radius:8px;font-family:inherit;font-size:14px;background:#fff;color:var(--text);
+    transition:border-color .15s,box-shadow .15s;
+  }
+  input[type=text]:focus,input[type=number]:focus,input[type=date]:focus,textarea:focus,select:focus{
+    outline:none;border-color:var(--primary-light);box-shadow:0 0 0 3px rgba(46,117,182,.12);
+  }
+  textarea{resize:vertical;min-height:70px;}
+  .radio-group{display:flex;flex-wrap:wrap;gap:8px;}
+  .radio-option{
+    display:inline-flex;align-items:center;gap:6px;padding:8px 14px;
+    border:1.5px solid var(--border);border-radius:99px;cursor:pointer;
+    font-size:13.5px;background:#fff;transition:all .15s;user-select:none;
+  }
+  .radio-option:hover{border-color:var(--primary-light);background:#f7fbff;}
+  .radio-option input{accent-color:var(--primary);margin:0;}
+  .radio-option:has(input:checked){
+    background:var(--primary-soft);border-color:var(--primary);color:var(--primary);font-weight:600;
+  }
+  .extra-input{margin-top:8px;}
+  .extra-input input{font-size:13.5px;}
+
+  /* LOM table */
+  .lom-wrap{overflow-x:auto;margin-top:12px;}
+  .lom-table{width:100%;border-collapse:collapse;min-width:900px;font-size:13px;}
+  .lom-table th{
+    background:var(--primary);color:#fff;padding:10px 8px;text-align:right;
+    font-weight:600;white-space:nowrap;font-size:12.5px;
+  }
+  .lom-table td{padding:6px 4px;border-bottom:1px solid var(--border);vertical-align:middle;}
+  .lom-table tr:nth-child(even) td{background:#fafbfd;}
+  .lom-table input,.lom-table select{
+    padding:6px 8px;font-size:12.5px;border-radius:6px;
+  }
+  .lom-table .col-num{width:36px;text-align:center;color:var(--muted);font-weight:600;}
+  .delete-row-btn{
+    background:#fee2e2;color:var(--danger);border:none;border-radius:6px;
+    width:32px;height:32px;cursor:pointer;font-size:16px;line-height:1;
+    transition:background .15s;
+  }
+  .delete-row-btn:hover{background:#fecaca;}
+  .add-row-btn{
+    margin-top:12px;background:var(--primary-soft);color:var(--primary);
+    border:1.5px dashed var(--primary-light);padding:10px 18px;
+    border-radius:8px;cursor:pointer;font-family:inherit;font-size:13.5px;font-weight:600;
+    transition:background .15s;
+  }
+  .add-row-btn:hover{background:#d6e8f7;}
+
+  /* Bottom action bar */
+  .action-bar{
+    position:fixed;bottom:0;left:0;right:0;background:#fff;
+    border-top:1px solid var(--border);padding:12px 16px;
+    display:flex;justify-content:center;gap:10px;flex-wrap:wrap;
+    z-index:100;box-shadow:0 -4px 16px rgba(0,0,0,.06);
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:10px 18px;border-radius:8px;border:none;cursor:pointer;
+    font-family:inherit;font-size:13.5px;font-weight:600;transition:all .15s;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--primary);color:#fff;}
+  .btn-primary:hover{background:#163a5c;}
+  .btn-outline{background:#fff;color:var(--primary);border:1.5px solid var(--primary);}
+  .btn-outline:hover{background:var(--primary-soft);}
+  .btn-danger{background:#fff;color:var(--danger);border:1.5px solid var(--danger);}
+  .btn-danger:hover{background:#fee2e2;}
+  .btn-success{background:var(--success);color:#fff;}
+  .btn-success:hover{background:#2f855a;}
+
+  /* Toast */
+  .toast{
+    position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:#1a202c;color:#fff;padding:10px 20px;border-radius:8px;
+    font-size:13.5px;opacity:0;pointer-events:none;transition:all .25s;z-index:200;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  /* Print */
+  @media print{
+    body{background:#fff;padding-bottom:0;font-size:12px;}
+    .action-bar,.progress-wrap,.note,.add-row-btn,.delete-row-btn,.col-actions{display:none !important;}
+    .page-header{background:#fff !important;color:#000;box-shadow:none;border-bottom:3px solid var(--primary);border-radius:0;padding:16px 0;}
+    .page-header h1{color:var(--primary);}
+    .page-header p,.page-header .meta{color:#555;opacity:1;}
+    .section{box-shadow:none;border:1px solid #ccc;page-break-inside:avoid;margin-bottom:10px;padding:14px 16px;}
+    .section h2{font-size:14px;}
+    input,textarea,select{
+      border:none !important;border-bottom:1px solid #999 !important;
+      background:#fff !important;box-shadow:none !important;padding:2px 0 !important;
+    }
+    .radio-option{border:1px solid #ccc;background:#fff !important;color:#000 !important;font-weight:normal !important;}
+    .radio-option:has(input:checked){background:#e8f1f9 !important;border-color:var(--primary) !important;font-weight:600 !important;}
+    .lom-table{min-width:100%;font-size:11px;}
+    .lom-table input,.lom-table select{border:none !important;background:transparent !important;}
+    .question{margin-bottom:10px;padding-bottom:10px;}
+  }
+
+  @media(max-width:640px){
+    .container{padding:16px 10px;}
+    .page-header{padding:20px 16px;}
+    .page-header h1{font-size:18px;}
+    .section{padding:16px 14px;}
+    .btn{padding:9px 12px;font-size:12.5px;}
+    .action-bar{gap:6px;padding:10px 8px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="page-header">
+    <h1>پرسشنامه جامع راه‌اندازی استودیوی برنامه گفتگومحور</h1>
+    <p>پاسخ‌های شما مبنای تدوین LOM (List of Materials) و طرح فنی استودیو خواهد بود.</p>
+    <div class="meta">نسخه ۱.۰ — لطفاً همه بخش‌ها را با دقت تکمیل کنید. پاسخ‌ها به صورت خودکار در این مرورگر ذخیره می‌شوند.</div>
+  </div>
+
+  <div class="note">
+    <strong>راهنما:</strong> پرسش‌های بخش‌های <b>برق و تاسیسات</b> و <b>دکور مجازی / XR</b> برای نهایی‌سازی LOM الزامی هستند. در پایان می‌توانید پاسخ‌ها را به صورت JSON ذخیره کنید یا به PDF چاپ کنید.
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-top">
+      <span>پیشرفت تکمیل پرسشنامه</span>
+      <span><b id="progressPct">0%</b> — <span id="answeredCount">0</span> از <span id="totalCount">0</span></span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+
+  <div id="formRoot"></div>
+
+  <div class="section">
+    <h2>جدول LOM (List of Materials)</h2>
+    <p style="margin:0 0 8px;color:var(--muted);font-size:13.5px;">
+      اقلام پیشنهادی را در این جدول وارد کنید یا از تیم فنی بخواهید تکمیل کند. برای هر ردیف، فاز (۱ یا ۲) و اولویت را مشخص کنید.
+    </p>
+    <div class="lom-wrap">
+      <table class="lom-table">
+        <thead>
+          <tr>
+            <th class="col-num">#</th>
+            <th>دسته‌بندی</th>
+            <th>نام کالا / تجهیز</th>
+            <th>مشخصات فنی</th>
+            <th style="width:70px;">تعداد</th>
+            <th>کاربرد در برنامه</th>
+            <th style="width:80px;">فاز</th>
+            <th style="width:90px;">اولویت</th>
+            <th>ملاحظات</th>
+            <th class="col-actions" style="width:50px;">حذف</th>
+          </tr>
+        </thead>
+        <tbody id="lomBody"></tbody>
+      </table>
+    </div>
+    <button type="button" class="add-row-btn" onclick="addLomRow()">＋ افزودن ردیف</button>
+  </div>
+</div>
+
+<div class="action-bar">
+  <button class="btn btn-success" onclick="exportJSON()">💾 ذخیره JSON</button>
+  <button class="btn btn-primary" onclick="document.getElementById('importFile').click()">📂 بارگذاری JSON</button>
+  <input type="file" id="importFile" accept="application/json" style="display:none" onchange="importJSON(event)">
+  <button class="btn btn-outline" onclick="window.print()">🖨️ چاپ / PDF</button>
+  <button class="btn btn-danger" onclick="clearAll()">🗑️ پاک کردن</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================== DATA ================== */
+const SECTIONS = [
+  { title:"بخش ۱: اطلاعات کلی پروژه", questions:[
+    {id:"q1", label:"نام پروژه / برنامه گفتگومحور", type:"text", ph:"مثلاً: گفتگوی شبانه"},
+    {id:"q2", label:"بازه تولید (مستمر، فصلی، پروژه‌ای محدود)", type:"text"},
+    {id:"q3", label:"مدت تقریبی هر قسمت", type:"text", ph:"مثلاً: ۴۵ دقیقه"},
+    {id:"q4", label:"تعداد مهمانان در هر قسمت", type:"number"},
+    {id:"q5", label:"برنامه زنده پخش می‌شود یا ضبط‌شده؟", type:"radio", options:["زنده","ضبط‌شده","ترکیبی"]},
+    {id:"q6", label:"پلتفرم اصلی انتشار", type:"radio", options:["یوتیوب","اینستاگرام","تلویزیون اینترنتی","آپارات","ترکیبی","سایر"]},
+    {id:"q7", label:"آیا برنامه به بخش‌های از پیش ضبط‌شده (B-roll) نیاز دارد؟", type:"yesno"},
+    {id:"q8", label:"آیا مرجع بصری (Mood Board) موجود است؟", type:"yesno"},
+    {id:"q9", label:"نسبت تصویر و رزولوشن خروجی", type:"radio", options:["16:9","9:16","هر دو","سفارشی"]}
+  ]},
+  { title:"بخش ۲: فضای فیزیکی و آکوستیک", questions:[
+    {id:"q10", label:"ابعاد دقیق فضا (طول × عرض × ارتفاع)", type:"text"},
+    {id:"q11", label:"آیا نقشه یا پلان فضا موجود است؟", type:"yesno"},
+    {id:"q12", label:"جنس دیوارها، کف و سقف", type:"textarea"},
+    {id:"q13", label:"آیا پنجره یا نور طبیعی دارد؟ امکان کنترل کامل نور ورودی هست؟", type:"yesno"},
+    {id:"q14", label:"میزان عایق‌بندی صوتی فضا", type:"textarea"},
+    {id:"q15", label:"آیا مسیر کابل‌کشی و فضای پشت صحنه وجود دارد؟", type:"yesno"},
+    {id:"q16", label:"آیا محدودیت ارتفاع برای نصب تجهیزات وجود دارد؟", type:"yesno_text", ph:"حداکثر ارتفاع"},
+    {id:"q17", label:"آیا بار مجاز سقف برای تجهیزات آویز مشخص است؟", type:"yesno_text", ph:"مقدار بار مجاز (kg/m²)"}
+  ]},
+  { title:"بخش ۳: برق و تاسیسات", questions:[
+    {id:"q18", label:"ولتاژ و نوع برق ورودی", type:"radio", options:["۲۲۰ ولت تک‌فاز","۳۸۰ ولت سه‌فاز","هر دو","نامشخص"]},
+    {id:"q19", label:"ظرفیت کل برق مصرفی فضا (آمپر یا کیلووات)", type:"text"},
+    {id:"q20", label:"ظرفیت تابلو برق اصلی و تعداد فیوزهای موجود", type:"text"},
+    {id:"q21", label:"آیا ظرفیت خالی برای مدارهای جدید وجود دارد؟", type:"yesno_text", ph:"مقدار ظرفیت خالی"},
+    {id:"q22", label:"آیا ارتینگ استاندارد وجود دارد؟ مقاومت ارت؟", type:"yesno_text", ph:"مقاومت ارت (اهم)"},
+    {id:"q23", label:"آیا مدارهای جداگانه برای نور، صدا، تصویر، رایانه و تهویه پیش‌بینی شده؟", type:"yesno"},
+    {id:"q24", label:"آیا نیاز به تابلو برق جداگانه برای استودیو وجود دارد؟", type:"yesno"},
+    {id:"q25", label:"آیا UPS یا استابلایزر لازم است؟ ظرفیت؟", type:"yesno_text", ph:"ظرفیت (kVA)"},
+    {id:"q26", label:"آیا ژنراتور اضطراری یا برق پشتیبان وجود دارد؟", type:"yesno_text", ph:"ظرفیت"},
+    {id:"q27", label:"آیا سیستم حفاظت در برابر نوسان، صاعقه و اضافه‌جریان وجود دارد؟", type:"yesno"},
+    {id:"q28", label:"مسیر کابل‌کشی برق و صدا (زیر کف، ترانکینگ، بالای سر)", type:"text"},
+    {id:"q29", label:"آیا کابل‌کشی برق و صدا از هم جدا شده‌اند؟", type:"yesno"},
+    {id:"q30", label:"سیستم تهویه یا کولر؛ ظرفیت و میزان صدا", type:"text"},
+    {id:"q31", label:"آیا نیاز به تهویه اختصاصی برای خنک‌سازی تجهیزات وجود دارد؟", type:"yesno"},
+    {id:"q32", label:"آیا سیستم اطفای حریق یا دتکتور دود وجود دارد؟", type:"yesno"},
+    {id:"q33", label:"آیا روشنایی اضطراری و مسیر خروج ایمن وجود دارد؟", type:"yesno"},
+    {id:"q34", label:"آیا مجوزهای لازم برای تغییرات برقی یا تاسیساتی اخذ شده؟", type:"yesno"},
+    {id:"q35", label:"آیا محدودیت بار کف برای نصب دکور یا تجهیزات سنگین وجود دارد؟", type:"yesno_text", ph:"مقدار محدودیت"},
+    {id:"q36", label:"اینترنت پایدار و پورت شبکه؛ سرعت و نوع اتصال", type:"text"},
+    {id:"q37", label:"آیا اتاق کنترل مجزا با برق، تهویه و شبکه مستقل وجود دارد؟", type:"yesno"}
+  ]},
+  { title:"بخش ۴: تصویربرداری", questions:[
+    {id:"q38", label:"تعداد دوربین‌های مورد نیاز", type:"number"},
+    {id:"q39", label:"تصویربرداری با اپراتور یا دوربین رباتیک؟", type:"radio", options:["اپراتور","رباتیک","ترکیبی"]},
+    {id:"q40", label:"رزولوشن و نرخ فریم خروجی", type:"radio", options:["1080p25","1080p50","4K25","4K50","سایر"]},
+    {id:"q41", label:"لنز قابل تعویض یا ثابت؟ محدوده فاصله کانونی", type:"text"},
+    {id:"q42", label:"نوع خروجی دوربین", type:"radio", options:["HDMI","SDI","IP","ترکیبی"]},
+    {id:"q43", label:"مانیتور دید کارگردان و مانیتور پشت دوربین لازم است؟", type:"yesno_text", ph:"تعداد"}
+  ]},
+  { title:"بخش ۵: نورپردازی", questions:[
+    {id:"q44", label:"سبک نورپردازی مورد نظر", type:"radio", options:["کلاسیک سه‌نقطه‌ای","نرم و یکنواخت","دراماتیک","ترکیبی"]},
+    {id:"q45", label:"نور اصلی برای هر سوژه جداگانه یا مشترک؟", type:"radio", options:["جداگانه","مشترک"]},
+    {id:"q46", label:"نور تکمیلی با رفلکتور یا چراغ مجزا؟", type:"radio", options:["رفلکتور","چراغ مجزا","ترکیبی"]},
+    {id:"q47", label:"نور ریم برای جدا کردن سوژه از پس‌زمینه لازم است؟", type:"yesno_text", ph:"تعداد"},
+    {id:"q48", label:"نور پس‌زمینه برای روشن کردن دکور لازم است؟", type:"yesno_text", ph:"تعداد"},
+    {id:"q49", label:"دمای رنگ نورها باید قابل تنظیم باشد؟ محدوده", type:"yesno_text", ph:"مثلاً 3200K-5600K"},
+    {id:"q50", label:"نور RGB برای ایجاد حال‌وهوای رنگی لازم است؟", type:"yesno_text", ph:"تعداد"},
+    {id:"q51", label:"نورها سقفی باشند یا روی پایه و قابل جابه‌جایی؟", type:"radio", options:["سقفی","پایه","ترکیبی"]},
+    {id:"q52", label:"کنترل نور با DMX یا پنل کنترل لازم است؟", type:"yesno"},
+    {id:"q53", label:"نورپردازی اختصاصی پرده سبز لازم است؟", type:"yesno_text", ph:"تعداد"}
+  ]},
+  { title:"بخش ۶: صدا", questions:[
+    {id:"q54", label:"تعداد میکروفون‌های مورد نیاز", type:"number"},
+    {id:"q55", label:"نوع میکروفون", type:"radio", options:["داینامیک","کاندنسر","ترکیبی"]},
+    {id:"q56", label:"نحوه نصب میکروفون", type:"radio", options:["پایه رومیزی","آویز سقفی","یقه‌ای","ترکیبی"]},
+    {id:"q57", label:"فیلتر پاپ و شاک‌مانت برای هر میکروفون لازم است؟", type:"yesno_text", ph:"تعداد"},
+    {id:"q58", label:"تعداد ورودی XLR کارت صدا", type:"number"},
+    {id:"q59", label:"میکسر صوتی جداگانه لازم است یا کارت صدا کافی است؟", type:"radio", options:["کارت صدا کافی","میکسر جداگانه","ترکیبی"]},
+    {id:"q60", label:"تعداد هدفون مانیتورینگ مورد نیاز", type:"number"},
+    {id:"q61", label:"سیستم Intercom / Talkback لازم است؟", type:"yesno"},
+    {id:"q62", label:"بلندگوهای مانیتور استودیو لازم است؟", type:"yesno_text", ph:"تعداد"}
+  ]},
+  { title:"بخش ۷: دکور فیزیکی", questions:[
+    {id:"q63", label:"سبک دکور", type:"radio", options:["مینیمال","گرم","رسمی","صنعتی","ترکیبی"]},
+    {id:"q64", label:"ابعاد میز اصلی و تعداد صندلی", type:"text"},
+    {id:"q65", label:"پس‌زمینه ثابت یا کروماکی؟", type:"radio", options:["ثابت","کروماکی","ترکیبی"]},
+    {id:"q66", label:"المان‌های برندینگ در دکور گنجانده می‌شود؟", type:"yesno"},
+    {id:"q67", label:"صندلی استودیویی با طراحی خاص لازم است؟", type:"yesno_text", ph:"تعداد"},
+    {id:"q68", label:"تلویزیون یا نمایشگر در پس‌زمینه لازم است؟", type:"yesno_text", ph:"تعداد"}
+  ]},
+  { title:"بخش ۸: دکور مجازی / XR", questions:[
+    {id:"q69", label:"سطح دکور مجازی", type:"radio", options:["کروماکی ساده","استودیوی سه‌بعدی با ترکینگ","AR","XR با دیوار LED"]},
+    {id:"q70", label:"دوربین‌ها ثابت هستند یا متحرک؟ چند دوربین ترکینگ؟", type:"text"},
+    {id:"q71", label:"نوع ترکینگ", type:"radio", options:["مکانیکی","اپتیکال / مارکری","ترکیبی"]},
+    {id:"q72", label:"لنز دوربین‌ها برای کالیبراسیون ترکینگ اپتیکال مناسب است؟", type:"yesno_text", ph:"مدل لنز"},
+    {id:"q73", label:"Genlock و Timecode مشترک بین دوربین، سوئیچر و رندر لازم است؟", type:"yesno"},
+    {id:"q74", label:"پرده سبز / آبی؛ نوع و ابعاد", type:"text"},
+    {id:"q75", label:"آیا کف هم باید سبز باشد؟", type:"yesno"},
+    {id:"q76", label:"نور اختصاصی پرده سبز و فاصله سوژه از پرده پیش‌بینی شده؟", type:"yesno"},
+    {id:"q77", label:"موتور رندر و نرم‌افزار ترجیحی", type:"radio", options:["Unreal Engine","vMix","Vizrt","disguise","Zero Density","سایر"]},
+    {id:"q78", label:"مشخصات ورک‌استیشن رندر (GPU، CPU، رم، کارت SDI، تعداد خروجی)", type:"textarea"},
+    {id:"q79", label:"کی‌ینگ با سوئیچر یا دستگاه/نرم‌افزار جداگانه؟", type:"radio", options:["سوئیچر","جداگانه","ترکیبی"]},
+    {id:"q80", label:"سوئیچر باید Keyer با Fill/Key و ۱۰ بیت داشته باشد؟", type:"yesno"},
+    {id:"q81", label:"مانیتور تأخیر برای مجری و مهمان لازم است؟", type:"yesno_text", ph:"تعداد"},
+    {id:"q82", label:"UPS اختصاصی برای رندر، سوئیچر و ترکینگ لازم است؟", type:"yesno_text", ph:"ظرفیت"},
+    {id:"q83", label:"اپراتور دکور مجازی و آموزش تیم در بودجه دیده شود؟", type:"yesno"},
+    {id:"q84", label:"دکور مجازی فاز اول یا دوم؟ حداقل نسخه قابل استفاده", type:"text"}
+  ]},
+  { title:"بخش ۹: کنترل، سوئیچینگ و پخش", questions:[
+    {id:"q85", label:"سوئیچر ویدیویی لازم است؟ مدل یا سطح مورد انتظار", type:"yesno_text", ph:"مدل / سطح"},
+    {id:"q86", label:"ضبط داخلی سوئیچر یا ضبط جداگانه؟", type:"radio", options:["داخلی","جداگانه","هر دو"]},
+    {id:"q87", label:"سیستم پخش ویدیو برای کلیپ‌های از پیش آماده لازم است؟", type:"yesno"},
+    {id:"q88", label:"تله‌پرامپتر برای مجری لازم است؟", type:"yesno_text", ph:"تعداد"},
+    {id:"q89", label:"سیستم گرافیک تلویزیونی (CG) لازم است؟", type:"yesno"}
+  ]},
+  { title:"بخش ۱۰: ضبط و ذخیره‌سازی", questions:[
+    {id:"q90", label:"ضبط ISO برای هر دوربین یا خروجی نهایی؟", type:"radio", options:["ISO","خروجی نهایی","هر دو"]},
+    {id:"q91", label:"فرمت و کدک ضبط ترجیحی", type:"radio", options:["ProRes","H.264","H.265","DNxHD","ترکیبی"]},
+    {id:"q92", label:"فضای ذخیره‌سازی مورد نیاز برای هر قسمت", type:"text"},
+    {id:"q93", label:"RAID یا NAS برای آرشیو بلندمدت لازم است؟", type:"yesno_text", ph:"ظرفیت"},
+    {id:"q94", label:"ضبط صدا به صورت Multi-track جداگانه لازم است؟", type:"yesno"}
+  ]},
+  { title:"بخش ۱۱: شبکه، سینک و زمان‌بندی", questions:[
+    {id:"q95", label:"شبکه جداگانه برای تجهیزات صدا و تصویر لازم است؟", type:"yesno"},
+    {id:"q96", label:"سوئیچ شبکه صنعتی یا مدیریت‌شده لازم است؟ تعداد پورت", type:"text"},
+    {id:"q97", label:"سیستم Timecode و Genlock مرکزی لازم است؟", type:"yesno"},
+    {id:"q98", label:"مانیتورینگ مرکزی یا سیستم هشدار خطا لازم است؟", type:"yesno"}
+  ]},
+  { title:"بخش ۱۲: ایمنی و تهویه", questions:[
+    {id:"q99", label:"سیستم اطفای حریق مناسب تجهیزات برقی وجود دارد؟", type:"yesno"},
+    {id:"q100", label:"تهویه اضافی برای خنک‌سازی تجهیزات لازم است؟", type:"yesno"},
+    {id:"q101", label:"کابل‌های برق و صدا از مسیرهای ایمن عبور می‌کنند؟", type:"yesno"},
+    {id:"q102", label:"دسترسی به پریزهای اضطراری و کلید قطع اصلی برق وجود دارد؟", type:"yesno"},
+    {id:"q103", label:"مسیر خروج اضطراری و روشنایی ایمن وجود دارد؟", type:"yesno"},
+    {id:"q104", label:"محدودیت صدا برای ساعات خاص یا همسایگان وجود دارد؟", type:"yesno"}
+  ]},
+  { title:"بخش ۱۳: نیروی انسانی و گردش کار", questions:[
+    {id:"q105", label:"نقش‌های تیم فنی (کارگردان فنی، اپراتور دوربین، صدابردار، نورپرداز، تدوینگر، مسئول پخش)", type:"textarea"},
+    {id:"q106", label:"تیم فنی در استودیو یا اتاق کنترل مجزا؟", type:"radio", options:["استودیو","اتاق کنترل","ترکیبی"]},
+    {id:"q107", label:"آموزش تجهیزات برای تیم داخلی لازم است؟", type:"yesno"}
+  ]},
+  { title:"بخش ۱۴: بودجه، زمان‌بندی و اولویت‌بندی", questions:[
+    {id:"q108", label:"بازه بودجه تقریبی راه‌اندازی استودیو", type:"text"},
+    {id:"q109", label:"تاریخ هدف برای آماده‌سازی استودیو", type:"date"},
+    {id:"q110", label:"راه‌اندازی مرحله‌ای قابل قبول است؟ فاز اول و دوم", type:"yesno_text", ph:"تعریف فازها"},
+    {id:"q111", label:"در صورت محدودیت بودجه، اولویت با کدام بخش است؟", type:"radio", options:["صدا","تصویر","نور","دکور","دکور مجازی","سایر"]},
+    {id:"q112", label:"تجهیزات موجودی که باید در LOM لحاظ شود", type:"yesno_text", ph:"لیست تجهیزات"},
+    {id:"q113", label:"ترجیح خاصی برای برند یا کشور سازنده وجود دارد؟", type:"text"},
+    {id:"q114", label:"گارانتی، خدمات پس از فروش و تأمین قطعات در ایران اهمیت دارد؟", type:"yesno"}
+  ]},
+  { title:"بخش ۱۵: تحویل و خروجی نهایی", questions:[
+    {id:"q115", label:"فرمت تحویل خروجی", type:"radio", options:["MP4 H.264","ProRes","هر دو"]},
+    {id:"q116", label:"زیرنویس فارسی یا انگلیسی بخشی از خروجی است؟", type:"yesno"},
+    {id:"q117", label:"نسخه‌های کوتاه‌شده برای شبکه‌های اجتماعی لازم است؟", type:"yesno"}
+  ]},
+  { title:"بخش ۱۶: پرسش‌های اختصاصی LOM", questions:[
+    {id:"q118", label:"لیست یا فهرست تجهیزات از قبل تهیه شده است؟", type:"yesno_text", ph:"توضیح"},
+    {id:"q119", label:"دسته‌بندی LOM بر اساس چه چیزی باشد؟", type:"radio", options:["اتاق / بخش","نوع تجهیز","مرحله نصب"]},
+    {id:"q120", label:"LOM شامل اقلام مصرفی (کابل اضافه، باتری، کارت حافظه، لامپ یدکی) باشد؟", type:"yesno"},
+    {id:"q121", label:"قیمت‌های تقریبی بازار ایران در LOM درج شود؟", type:"radio", options:["با قیمت","بدون قیمت"]}
+  ]}
+];
+
+const LOM_CATEGORIES = ["تصویر","صدا","نور","دکور فیزیکی","دکور مجازی","برق و تاسیسات","کنترل و سوئیچینگ","ضبط و ذخیره‌سازی","شبکه و سینک","ایمنی و تهویه","سایر"];
+const STORAGE_KEY = "studio_questionnaire_v1";
+let state = { lom: [] };
+let saveTimer = null;
+
+/* ================== HELPERS ================== */
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._t);
+  t._t = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+
+/* ================== RENDER FORM ================== */
+function renderForm(){
+  const root = document.getElementById('formRoot');
+  root.innerHTML = '';
+  SECTIONS.forEach(section => {
+    const sec = document.createElement('div');
+    sec.className = 'section';
+    sec.innerHTML = `<h2>${esc(section.title)}</h2>`;
+    section.questions.forEach(q => {
+      const wrap = document.createElement('div');
+      wrap.className = 'question';
+      const label = document.createElement('label');
+      label.className = 'q-label';
+      label.setAttribute('for', q.id);
+      label.innerHTML = `<span class="qnum">${q.id.replace('q','')}.</span>${esc(q.label)}`;
+      wrap.appendChild(label);
+
+      if (q.type === 'text' || q.type === 'number' || q.type === 'date') {
+        const inp = document.createElement('input');
+        inp.type = q.type; inp.id = q.id; inp.name = q.id;
+        if (q.ph) inp.placeholder = q.ph;
+        if (q.type === 'number') inp.min = 0;
+        inp.addEventListener('input', onInput);
+        wrap.appendChild(inp);
+      } else if (q.type === 'textarea') {
+        const ta = document.createElement('textarea');
+        ta.id = q.id; ta.name = q.id; ta.rows = 3;
+        if (q.ph) ta.placeholder = q.ph;
+        ta.addEventListener('input', onInput);
+        wrap.appendChild(ta);
+      } else if (q.type === 'radio' || q.type === 'yesno') {
+        const opts = q.type === 'yesno' ? ['بله','خیر'] : q.options;
+        wrap.appendChild(buildRadioGroup(q.id, opts));
+      } else if (q.type === 'yesno_text') {
+        wrap.appendChild(buildRadioGroup(q.id, ['بله','خیر']));
+        const extra = document.createElement('div');
+        extra.className = 'extra-input';
+        const txt = document.createElement('input');
+        txt.type = 'text'; txt.id = q.id + '_text'; txt.name = q.id + '_text';
+        txt.placeholder = q.ph || 'توضیح';
+        txt.addEventListener('input', onInput);
+        extra.appendChild(txt);
+        wrap.appendChild(extra);
+      }
+      sec.appendChild(wrap);
+    });
+    root.appendChild(sec);
+  });
+  const total = SECTIONS.reduce((n,s)=>n+s.questions.length,0);
+  document.getElementById('totalCount').textContent = total;
+}
+
+function buildRadioGroup(name, options){
+  const g = document.createElement('div');
+  g.className = 'radio-group';
+  options.forEach((opt,i)=>{
+    const id = `${name}_${i}`;
+    const lbl = document.createElement('label');
+    lbl.className = 'radio-option';
+    const r = document.createElement('input');
+    r.type = 'radio'; r.id = id; r.name = name; r.value = opt;
+    r.addEventListener('change', onInput);
+    const span = document.createElement('span');
+    span.textContent = opt;
+    lbl.appendChild(r); lbl.appendChild(span);
+    g.appendChild(lbl);
+  });
+  return g;
+}
+
+/* ================== LOM ================== */
+function addLomRow(data){
+  state.lom.push(data || {cat:'', name:'', spec:'', qty:'', use:'', phase:'', priority:'', note:''});
+  renderLom();
+  onInput();
+}
+function renderLom(){
+  const body = document.getElementById('lomBody');
+  body.innerHTML = '';
+  state.lom.forEach((row, i) => {
+    const tr = document.createElement('tr');
+    const catOpts = LOM_CATEGORIES.map(c => `<option value="${esc(c)}" ${row.cat===c?'selected':''}>${esc(c)}</option>`).join('');
+    const phaseOpts = ['1','2'].map(p => `<option value="${p}" ${String(row.phase)===p?'selected':''}>${p}</option>`).join('');
+    const prioOpts = ['بالا','متوسط','پایین'].map(p => `<option value="${p}" ${row.priority===p?'selected':''}>${p}</option>`).join('');
+    tr.innerHTML = `
+      <td class="col-num">${i+1}</td>
+      <td><select data-i="${i}" data-f="cat"><option value="">—</option>${catOpts}</select></td>
+      <td><input type="text" data-i="${i}" data-f="name" value="${esc(row.name||'')}"></td>
+      <td><input type="text" data-i="${i}" data-f="spec" value="${esc(row.spec||'')}"></td>
+      <td><input type="number" min="0" data-i="${i}" data-f="qty" value="${esc(row.qty||'')}"></td>
+      <td><input type="text" data-i="${i}" data-f="use" value="${esc(row.use||'')}"></td>
+      <td><select data-i="${i}" data-f="phase"><option value="">—</option>${phaseOpts}</select></td>
+      <td><select data-i="${i}" data-f="priority"><option value="">—</option>${prioOpts}</select></td>
+      <td><input type="text" data-i="${i}" data-f="note" value="${esc(row.note||'')}"></td>
+      <td class="col-actions"><button type="button" class="delete-row-btn" onclick="deleteLomRow(${i})" title="حذف">×</button></td>
+    `;
+    tr.querySelectorAll('[data-f]').forEach(el => {
+      el.addEventListener('input', e => {
+        state.lom[+e.target.dataset.i][e.target.dataset.f] = e.target.value;
+        onInput();
+      });
+      el.addEventListener('change', e => {
+        state.lom[+e.target.dataset.i][e.target.dataset.f] = e.target.value;
+        onInput();
+      });
+    });
+    body.appendChild(tr);
+  });
+}
+function deleteLomRow(i){
+  if (confirm('حذف این ردیف؟')) {
+    state.lom.splice(i,1);
+    renderLom();
+    onInput();
+  }
+}
+
+/* ================== COLLECT / APPLY ================== */
+function collect(){
+  const data = {};
+  SECTIONS.forEach(s => s.questions.forEach(q => {
+    if (q.type === 'radio' || q.type === 'yesno' || q.type === 'yesno_text') {
+      const el = document.querySelector(`input[name="${q.id}"]:checked`);
+      data[q.id] = el ? el.value : '';
+      if (q.type === 'yesno_text') {
+        const t = document.getElementById(q.id + '_text');
+        data[q.id + '_text'] = t ? t.value : '';
+      }
+    } else {
+      const el = document.getElementById(q.id);
+      data[q.id] = el ? el.value : '';
+    }
+  }));
+  data._lom = state.lom;
+  data._meta = { version: '1.0', savedAt: new Date().toISOString() };
+  return data;
+}
+
+function apply(data){
+  SECTIONS.forEach(s => s.questions.forEach(q => {
+    if (q.type === 'radio' || q.type === 'yesno' || q.type === 'yesno_text') {
+      const val = data[q.id];
+      if (val) {
+        document.querySelectorAll(`input[name="${q.id}"]`).forEach(r => { r.checked = (r.value === val); });
+      }
+      if (q.type === 'yesno_text') {
+        const t = document.getElementById(q.id + '_text');
+        if (t) t.value = data[q.id + '_text'] || '';
+      }
+    } else {
+      const el = document.getElementById(q.id);
+      if (el) el.value = data[q.id] || '';
+    }
+  }));
+  state.lom = Array.isArray(data._lom) ? data._lom : [];
+  renderLom();
+  updateProgress();
+}
+
+/* ================== PROGRESS ================== */
+function updateProgress(){
+  let answered = 0, total = 0;
+  SECTIONS.forEach(s => s.questions.forEach(q => {
+    total++;
+    if (q.type === 'radio' || q.type === 'yesno' || q.type === 'yesno_text') {
+      if (document.querySelector(`input[name="${q.id}"]:checked`)) answered++;
+    } else {
+      const el = document.getElementById(q.id);
+      if (el && el.value.trim() !== '') answered++;
+    }
+  }));
+  const pct = total ? Math.round(answered/total*100) : 0;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressPct').textContent = pct + '%';
+  document.getElementById('answeredCount').textContent = answered;
+  document.getElementById('totalCount').textContent = total;
+}
+
+/* ================== INPUT / SAVE ================== */
+function onInput(){
+  updateProgress();
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveLocal, 400);
+}
+function saveLocal(){
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(collect()));
+  } catch(e) { /* ignore quota errors */ }
+}
+function loadLocal(){
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) apply(JSON.parse(raw));
+  } catch(e) { /* ignore */ }
+}
+
+/* ================== EXPORT / IMPORT / CLEAR ================== */
+function exportJSON(){
+  const data = collect();
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  const date = new Date().toISOString().slice(0,10);
+  a.download = `studio-questionnaire-${date}.json`;
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  toast('فایل JSON ذخیره شد');
+}
+function importJSON(ev){
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const data = JSON.parse(e.target.result);
+      apply(data);
+      saveLocal();
+      toast('فایل با موفقیت بارگذاری شد');
+    } catch(err){
+      alert('خطا در خواندن فایل: ' + err.message);
+    }
+  };
+  reader.readAsText(file);
+  ev.target.value = '';
+}
+function clearAll(){
+  if (!confirm('همه پاسخ‌ها و جدول LOM پاک شود؟ این عمل قابل بازگشت نیست.')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  SECTIONS.forEach(s => s.questions.forEach(q => {
+    if (q.type === 'radio' || q.type === 'yesno' || q.type === 'yesno_text') {
+      document.querySelectorAll(`input[name="${q.id}"]`).forEach(r => r.checked = false);
+      if (q.type === 'yesno_text') {
+        const t = document.getElementById(q.id + '_text'); if (t) t.value = '';
+      }
+    } else {
+      const el = document.getElementById(q.id); if (el) el.value = '';
+    }
+  }));
+  state.lom = [];
+  renderLom();
+  updateProgress();
+  toast('فرم پاک شد');
+}
+
+/* ================== INIT ================== */
+renderForm();
+addLomRow(); // یک ردیف خالی اولیه
+loadLocal();
+updateProgress();
+</script>
+</body>
+</html>ead>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پرسشنامه استودیوی برنامه گفتگومحور</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#1F4E79;
+    --primary-light:#2E75B6;
+    --primary-soft:#E8F1F9;
+    --bg:#f4f6fa;
+    --card:#ffffff;
+    --border:#e2e8f0;
+    --text:#1a202c;
+    --muted:#64748b;
+    --success:#38a169;
+    --warning:#d69e2e;
+    --danger:#e53e3e;
+    --radius:12px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Vazirmatn',Tahoma,Arial,sans-serif;
+    direction:rtl;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.75;
+    font-size:15px;
+    padding-bottom:90px;
+  }
+  .container{max-width:1100px;margin:0 auto;padding:24px 16px;}
+
+  /* Header */
+  .page-header{
+    background:linear-gradient(135deg,var(--primary) 0%,var(--primary-light) 100%);
+    color:#fff;
+    padding:28px 24px;
+    border-radius:var(--radius);
+    margin-bottom:20px;
+    box-shadow:0 4px 20px rgba(31,78,121,.15);
+  }
+  .page-header h1{margin:0 0 8px;font-size:22px;font-weight:700;}
+  .page-header p{margin:0;opacity:.9;font-size:14px;}
+  .page-header .meta{margin-top:12px;font-size:12.5px;opacity:.85;}
+
+  /* Note */
+  .note{
+    background:#fffbea;border:1px solid #f6e05e;color:#744210;
+    padding:12px 16px;border-radius:10px;margin-bottom:20px;font-size:13.5px;
+  }
+  .note strong{color:#5c3d07;}
+
+  /* Progress */
+  .progress-wrap{
+    background:var(--card);border-radius:var(--radius);padding:16px 20px;
+    margin-bottom:20px;box-shadow:0 1px 4px rgba(0,0,0,.05);
+    position:sticky;top:12px;z-index:50;
+  }
+  .progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:13px;color:var(--muted);}
+  .progress-top b{color:var(--primary);font-size:15px;}
+  .progress-bar{height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden;}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--primary-light));width:0%;transition:width .3s ease;}
+
+  /* Section */
+  .section{
+    background:var(--card);border-radius:var(--radius);padding:22px 24px;
+    margin-bottom:18px;box-shadow:0 1px 4px rgba(0,0,0,.05);
+    border:1px solid var(--border);
+  }
+  .section h2{
+    margin:0 0 18px;font-size:17px;font-weight:700;color:var(--primary);
+    padding-bottom:10px;border-bottom:2px solid var(--primary-soft);
+    display:flex;align-items:center;gap:8px;
+  }
+  .section h2::before{content:'';display:inline-block;width:4px;height:20px;background:var(--primary-light);border-radius:2px;}
+
+  /* Question */
+  .question{margin-bottom:18px;padding-bottom:18px;border-bottom:1px dashed var(--border);}
+  .question:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+  .q-label{display:block;font-weight:500;margin-bottom:8px;font-size:14px;color:var(--text);}
+  .q-label .qnum{color:var(--primary-light);font-weight:700;margin-left:6px;}
+  input[type=text],input[type=number],input[type=date],textarea,select{
+    width:100%;padding:10px 12px;border:1.5px solid var(--border);
+    border-radius:8px;font-family:inherit;font-size:14px;background:#fff;color:var(--text);
+    transition:border-color .15s,box-shadow .15s;
+  }
+  input[type=text]:focus,input[type=number]:focus,input[type=date]:focus,textarea:focus,select:focus{
+    outline:none;border-color:var(--primary-light);box-shadow:0 0 0 3px rgba(46,117,182,.12);
+  }
+  textarea{resize:vertical;min-height:70px;}
+  .radio-group{display:flex;flex-wrap:wrap;gap:8px;}
+  .radio-option{
+    display:inline-flex;align-items:center;gap:6px;padding:8px 14px;
+    border:1.5px solid var(--border);border-radius:99px;cursor:pointer;
+    font-size:13.5px;background:#fff;transition:all .15s;user-select:none;
+  }
+  .radio-option:hover{border-color:var(--primary-light);background:#f7fbff;}
+  .radio-option input{accent-color:var(--primary);margin:0;}
+  .radio-option:has(input:checked){
+    background:var(--primary-soft);border-color:var(--primary);color:var(--primary);font-weight:600;
+  }
+  .extra-input{margin-top:8px;}
+  .extra-input input{font-size:13.5px;}
+
+  /* LOM table */
+  .lom-wrap{overflow-x:auto;margin-top:12px;}
+  .lom-table{width:100%;border-collapse:collapse;min-width:900px;font-size:13px;}
+  .lom-table th{
+    background:var(--primary);color:#fff;padding:10px 8px;text-align:right;
+    font-weight:600;white-space:nowrap;font-size:12.5px;
+  }
+  .lom-table td{padding:6px 4px;border-bottom:1px solid var(--border);vertical-align:middle;}
+  .lom-table tr:nth-child(even) td{background:#fafbfd;}
+  .lom-table input,.lom-table select{
+    padding:6px 8px;font-size:12.5px;border-radius:6px;
+  }
+  .lom-table .col-num{width:36px;text-align:center;color:var(--muted);font-weight:600;}
+  .delete-row-btn{
+    background:#fee2e2;color:var(--danger);border:none;border-radius:6px;
+    width:32px;height:32px;cursor:pointer;font-size:16px;line-height:1;
+    transition:background .15s;
+  }
+  .delete-row-btn:hover{background:#fecaca;}
+  .add-row-btn{
+    margin-top:12px;background:var(--primary-soft);color:var(--primary);
+    border:1.5px dashed var(--primary-light);padding:10px 18px;
+    border-radius:8px;cursor:pointer;font-family:inherit;font-size:13.5px;font-weight:600;
+    transition:background .15s;
+  }
+  .add-row-btn:hover{background:#d6e8f7;}
+
+  /* Bottom action bar */
+  .action-bar{
+    position:fixed;bottom:0;left:0;right:0;background:#fff;
+    border-top:1px solid var(--border);padding:12px 16px;
+    display:flex;justify-content:center;gap:10px;flex-wrap:wrap;
+    z-index:100;box-shadow:0 -4px 16px rgba(0,0,0,.06);
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:10px 18px;border-radius:8px;border:none;cursor:pointer;
+    font-family:inherit;font-size:13.5px;font-weight:600;transition:all .15s;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--primary);color:#fff;}
+  .btn-primary:hover{background:#163a5c;}
+  .btn-outline{background:#fff;color:var(--primary);border:1.5px solid var(--primary);}
+  .btn-outline:hover{background:var(--primary-soft);}
+  .btn-danger{background:#fff;color:var(--danger);border:1.5px solid var(--danger);}
+  .btn-danger:hover{background:#fee2e2;}
+  .btn-success{background:var(--success);color:#fff;}
+  .btn-success:hover{background:#2f855a;}
+
+  /* Toast */
+  .toast{
+    position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:#1a202c;color:#fff;padding:10px 20px;border-radius:8px;
+    font-size:13.5px;opacity:0;pointer-events:none;transition:all .25s;z-index:200;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  /* Print */
+  @media print{
+    body{background:#fff;padding-bottom:0;font-size:12px;}
+    .action-bar,.progress-wrap,.note,.add-row-btn,.delete-row-btn,.col-actions{display:none !important;}
+    .page-header{background:#fff !important;color:#000;box-shadow:none;border-bottom:3px solid var(--primary);border-radius:0;padding:16px 0;}
+    .page-header h1{color:var(--primary);}
+    .page-header p,.page-header .meta{color:#555;opacity:1;}
+    .section{box-shadow:none;border:1px solid #ccc;page-break-inside:avoid;margin-bottom:10px;padding:14px 16px;}
+    .section h2{font-size:14px;}
+    input,textarea,select{
+      border:none !important;border-bottom:1px solid #999 !important;
+      background:#fff !important;box-shadow:none !important;padding:2px 0 !important;
+    }
+    .radio-option{border:1px solid #ccc;background:#fff !important;color:#000 !important;font-weight:normal !important;}
+    .radio-option:has(input:checked){background:#e8f1f9 !important;border-color:var(--primary) !important;font-weight:600 !important;}
+    .lom-table{min-width:100%;font-size:11px;}
+    .lom-table input,.lom-table select{border:none !important;background:transparent !important;}
+    .question{margin-bottom:10px;padding-bottom:10px;}
+  }
+
+  @media(max-width:640px){
+    .container{padding:16px 10px;}
+    .page-header{padding:20px 16px;}
+    .page-header h1{font-size:18px;}
+    .section{padding:16px 14px;}
+    .btn{padding:9px 12px;font-size:12.5px;}
+    .action-bar{gap:6px;padding:10px 8px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="page-header">
+    <h1>پرسشنامه جامع راه‌اندازی استودیوی برنامه گفتگومحور</h1>
+    <p>پاسخ‌های شما مبنای تدوین LOM (List of Materials) و طرح فنی استودیو خواهد بود.</p>
+    <div class="meta">نسخه ۱.۰ — لطفاً همه بخش‌ها را با دقت تکمیل کنید. پاسخ‌ها به صورت خودکار در این مرورگر ذخیره می‌شوند.</div>
+  </div>
+
+  <div class="note">
+    <strong>راهنما:</strong> پرسش‌های بخش‌های <b>برق و تاسیسات</b> و <b>دکور مجازی / XR</b> برای نهایی‌سازی LOM الزامی هستند. در پایان می‌توانید پاسخ‌ها را به صورت JSON ذخیره کنید یا به PDF چاپ کنید.
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-top">
+      <span>پیشرفت تکمیل پرسشنامه</span>
+      <span><b id="progressPct">0%</b> — <span id="answeredCount">0</span> از <span id="totalCount">0</span></span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+
+  <div id="formRoot"></div>
+
+  <div class="section">
+    <h2>جدول LOM (List of Materials)</h2>
+    <p style="margin:0 0 8px;color:var(--muted);font-size:13.5px;">
+      اقلام پیشنهادی را در این جدول وارد کنید یا از تیم فنی بخواهید تکمیل کند. برای هر ردیف، فاز (۱ یا ۲) و اولویت را مشخص کنید.
+    </p>
+    <div class="lom-wrap">
+      <table class="lom-table">
+        <thead>
+          <tr>
+            <th class="col-num">#</th>
+            <th>دسته‌بندی</th>
+            <th>نام کالا / تجهیز</th>
+            <th>مشخصات فنی</th>
+            <th style="width:70px;">تعداد</th>
+            <th>کاربرد در برنامه</th>
+            <th style="width:80px;">فاز</th>
+            <th style="width:90px;">اولویت</th>
+            <th>ملاحظات</th>
+            <th class="col-actions" style="width:50px;">حذف</th>
+          </tr>
+        </thead>
+        <tbody id="lomBody"></tbody>
+      </table>
+    </div>
+    <button type="button" class="add-row-btn" onclick="addLomRow()">＋ افزودن ردیف</button>
+  </div>
+</div>
+
+<div class="action-bar">
+  <button class="btn btn-success" onclick="exportJSON()">💾 ذخیره JSON</button>
+  <button class="btn btn-primary" onclick="document.getElementById('importFile').click()">📂 بارگذاری JSON</button>
+  <input type="file" id="importFile" accept="application/json" style="display:none" onchange="importJSON(event)">
+  <button class="btn btn-outline" onclick="window.print()">🖨️ چاپ / PDF</button>
+  <button class="btn btn-danger" onclick="clearAll()">🗑️ پاک کردن</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================== DATA ================== */
+const SECTIONS = [
+  { title:"بخش ۱: اطلاعات کلی پروژه", questions:[
+    {id:"q1", label:"نام پروژه / برنامه گفتگومحور", type:"text", ph:"مثلاً: گفتگوی شبانه"},
+    {id:"q2", label:"بازه تولید (مستمر، فصلی، پروژه‌ای محدود)", type:"text"},
+    {id:"q3", label:"مدت تقریبی هر قسمت", type:"text", ph:"مثلاً: ۴۵ دقیقه"},
+    {id:"q4", label:"تعداد مهمانان در هر قسمت", type:"number"},
+    {id:"q5", label:"برنامه زنده پخش می‌شود یا ضبط‌شده؟", type:"radio", options:["زنده","ضبط‌شده","ترکیبی"]},
+    {id:"q6", label:"پلتفرم اصلی انتشار", type:"radio", options:["یوتیوب","اینستاگرام","تلویزیون اینترنتی","آپارات","ترکیبی","سایر"]},
+    {id:"q7", label:"آیا برنامه به بخش‌های از پیش ضبط‌شده (B-roll) نیاز دارد؟", type:"yesno"},
+    {id:"q8", label:"آیا مرجع بصری (Mood Board) موجود است؟", type:"yesno"},
+    {id:"q9", label:"نسبت تصویر و رزولوشن خروجی", type:"radio", options:["16:9","9:16","هر دو","سفارشی"]}
+  ]},
+  { title:"بخش ۲: فضای فیزیکی و آکوستیک", questions:[
+    {id:"q10", label:"ابعاد دقیق فضا (طول × عرض × ارتفاع)", type:"text"},
+    {id:"q11", label:"آیا نقشه یا پلان فضا موجود است؟", type:"yesno"},
+    {id:"q12", label:"جنس دیوارها، کف و سقف", type:"textarea"},
+    {id:"q13", label:"آیا پنجره یا نور طبیعی دارد؟ امکان کنترل کامل نور ورودی هست؟", type:"yesno"},
+    {id:"q14", label:"میزان عایق‌بندی صوتی فضا", type:"textarea"},
+    {id:"q15", label:"آیا مسیر کابل‌کشی و فضای پشت صحنه وجود دارد؟", type:"yesno"},
+    {id:"q16", label:"آیا محدودیت ارتفاع برای نصب تجهیزات وجود دارد؟", type:"yesno_text", ph:"حداکثر ارتفاع"},
+    {id:"q17", label:"آیا بار مجاز سقف برای تجهیزات آویز مشخص است؟", type:"yesno_text", ph:"مقدار بار مجاز (kg/m²)"}
+  ]},
+  { title:"بخش ۳: برق و تاسیسات", questions:[
+    {id:"q18", label:"ولتاژ و نوع برق ورودی", type:"radio", options:["۲۲۰ ولت تک‌فاز","۳۸۰ ولت سه‌فاز","هر دو","نامشخص"]},
+    {id:"q19", label:"ظرفیت کل برق مصرفی فضا (آمپر یا کیلووات)", type:"text"},
+    {id:"q20", label:"ظرفیت تابلو برق اصلی و تعداد فیوزهای موجود", type:"text"},
+    {id:"q21", label:"آیا ظرفیت خالی برای مدارهای جدید وجود دارد؟", type:"yesno_text", ph:"مقدار ظرفیت خالی"},
+    {id:"q22", label:"آیا ارتینگ استاندارد وجود دارد؟ مقاومت ارت؟", type:"yesno_text", ph:"مقاومت ارت (اهم)"},
+    {id:"q23", label:"آیا مدارهای جداگانه برای نور، صدا، تصویر، رایانه و تهویه پیش‌بینی شده؟", type:"yesno"},
+    {id:"q24", label:"آیا نیاز به تابلو برق جداگانه برای استودیو وجود دارد؟", type:"yesno"},
+    {id:"q25", label:"آیا UPS یا استابلایزر لازم است؟ ظرفیت؟", type:"yesno_text", ph:"ظرفیت (kVA)"},
+    {id:"q26", label:"آیا ژنراتور اضطراری یا برق پشتیبان وجود دارد؟", type:"yesno_text", ph:"ظرفیت"},
+    {id:"q27", label:"آیا سیستم حفاظت در برابر نوسان، صاعقه و اضافه‌جریان وجود دارد؟", type:"yesno"},
+    {id:"q28", label:"مسیر کابل‌کشی برق و صدا (زیر کف، ترانکینگ، بالای سر)", type:"text"},
+    {id:"q29", label:"آیا کابل‌کشی برق و صدا از هم جدا شده‌اند؟", type:"yesno"},
+    {id:"q30", label:"سیستم تهویه یا کولر؛ ظرفیت و میزان صدا", type:"text"},
+    {id:"q31", label:"آیا نیاز به تهویه اختصاصی برای خنک‌سازی تجهیزات وجود دارد؟", type:"yesno"},
+    {id:"q32", label:"آیا سیستم اطفای حریق یا دتکتور دود وجود دارد؟", type:"yesno"},
+    {id:"q33", label:"آیا روشنایی اضطراری و مسیر خروج ایمن وجود دارد؟", type:"yesno"},
+    {id:"q34", label:"آیا مجوزهای لازم برای تغییرات برقی یا تاسیساتی اخذ شده؟", type:"yesno"},
+    {id:"q35", label:"آیا محدودیت بار کف برای نصب دکور یا تجهیزات سنگین وجود دارد؟", type:"yesno_text", ph:"مقدار محدودیت"},
+    {id:"q36", label:"اینترنت پایدار و پورت شبکه؛ سرعت و نوع اتصال", type:"text"},
+    {id:"q37", label:"آیا اتاق کنترل مجزا با برق، تهویه و شبکه مستقل وجود دارد؟", type:"yesno"}
+  ]},
+  { title:"بخش ۴: تصویربرداری", questions:[
+    {id:"q38", label:"تعداد دوربین‌های مورد نیاز", type:"number"},
+    {id:"q39", label:"تصویربرداری با اپراتور یا دوربین رباتیک؟", type:"radio", options:["اپراتور","رباتیک","ترکیبی"]},
+    {id:"q40", label:"رزولوشن و نرخ فریم خروجی", type:"radio", options:["1080p25","1080p50","4K25","4K50","سایر"]},
+    {id:"q41", label:"لنز قابل تعویض یا ثابت؟ محدوده فاصله کانونی", type:"text"},
+    {id:"q42", label:"نوع خروجی دوربین", type:"radio", options:["HDMI","SDI","IP","ترکیبی"]},
+    {id:"q43", label:"مانیتور دید کارگردان و مانیتور پشت دوربین لازم است؟", type:"yesno_text", ph:"تعداد"}
+  ]},
+  { title:"بخش ۵: نورپردازی", questions:[
+    {id:"q44", label:"سبک نورپردازی مورد نظر", type:"radio", options:["کلاسیک سه‌نقطه‌ای","نرم و یکنواخت","دراماتیک","ترکیبی"]},
+    {id:"q45", label:"نور اصلی برای هر سوژه جداگانه یا مشترک؟", type:"radio", options:["جداگانه","مشترک"]},
+    {id:"q46", label:"نور تکمیلی با رفلکتور یا چراغ مجزا؟", type:"radio", options:["رفلکتور","چراغ مجزا","ترکیبی"]},
+    {id:"q47", label:"نور ریم برای جدا کردن سوژه از پس‌زمینه لازم است؟", type:"yesno_text", ph:"تعداد"},
+    {id:"q48", label:"نور پس‌زمینه برای روشن کردن دکور لازم است؟", type:"yesno_text", ph:"تعداد"},
+    {id:"q49", label:"دمای رنگ نورها باید قابل تنظیم باشد؟ محدوده", type:"yesno_text", ph:"مثلاً 3200K-5600K"},
+    {id:"q50", label:"نور RGB برای ایجاد حال‌وهوای رنگی لازم است؟", type:"yesno_text", ph:"تعداد"},
+    {id:"q51", label:"نورها سقفی باشند یا روی پایه و قابل جابه‌جایی؟", type:"radio", options:["سقفی","پایه","ترکیبی"]},
+    {id:"q52", label:"کنترل نور با DMX یا پنل کنترل لازم است؟", type:"yesno"},
+    {id:"q53", label:"نورپردازی اختصاصی پرده سبز لازم است؟", type:"yesno_text", ph:"تعداد"}
+  ]},
+  { title:"بخش ۶: صدا", questions:[
+    {id:"q54", label:"تعداد میکروفون‌های مورد نیاز", type:"number"},
+    {id:"q55", label:"نوع میکروفون", type:"radio", options:["داینامیک","کاندنسر","ترکیبی"]},
+    {id:"q56", label:"نحوه نصب میکروفون", type:"radio", options:["پایه رومیزی","آویز سقفی","یقه‌ای","ترکیبی"]},
+    {id:"q57", label:"فیلتر پاپ و شاک‌مانت برای هر میکروفون لازم است؟", type:"yesno_text", ph:"تعداد"},
+    {id:"q58", label:"تعداد ورودی XLR کارت صدا", type:"number"},
+    {id:"q59", label:"میکسر صوتی جداگانه لازم است یا کارت صدا کافی است؟", type:"radio", options:["کارت صدا کافی","میکسر جداگانه","ترکیبی"]},
+    {id:"q60", label:"تعداد هدفون مانیتورینگ مورد نیاز", type:"number"},
+    {id:"q61", label:"سیستم Intercom / Talkback لازم است؟", type:"yesno"},
+    {id:"q62", label:"بلندگوهای مانیتور استودیو لازم است؟", type:"yesno_text", ph:"تعداد"}
+  ]},
+  { title:"بخش ۷: دکور فیزیکی", questions:[
+    {id:"q63", label:"سبک دکور", type:"radio", options:["مینیمال","گرم","رسمی","صنعتی","ترکیبی"]},
+    {id:"q64", label:"ابعاد میز اصلی و تعداد صندلی", type:"text"},
+    {id:"q65", label:"پس‌زمینه ثابت یا کروماکی؟", type:"radio", options:["ثابت","کروماکی","ترکیبی"]},
+    {id:"q66", label:"المان‌های برندینگ در دکور گنجانده می‌شود؟", type:"yesno"},
+    {id:"q67", label:"صندلی استودیویی با طراحی خاص لازم است؟", type:"yesno_text", ph:"تعداد"},
+    {id:"q68", label:"تلویزیون یا نمایشگر در پس‌زمینه لازم است؟", type:"yesno_text", ph:"تعداد"}
+  ]},
+  { title:"بخش ۸: دکور مجازی / XR", questions:[
+    {id:"q69", label:"سطح دکور مجازی", type:"radio", options:["کروماکی ساده","استودیوی سه‌بعدی با ترکینگ","AR","XR با دیوار LED"]},
+    {id:"q70", label:"دوربین‌ها ثابت هستند یا متحرک؟ چند دوربین ترکینگ؟", type:"text"},
+    {id:"q71", label:"نوع ترکینگ", type:"radio", options:["مکانیکی","اپتیکال / مارکری","ترکیبی"]},
+    {id:"q72", label:"لنز دوربین‌ها برای کالیبراسیون ترکینگ اپتیکال مناسب است؟", type:"yesno_text", ph:"مدل لنز"},
+    {id:"q73", label:"Genlock و Timecode مشترک بین دوربین، سوئیچر و رندر لازم است؟", type:"yesno"},
+    {id:"q74", label:"پرده سبز / آبی؛ نوع و ابعاد", type:"text"},
+    {id:"q75", label:"آیا کف هم باید سبز باشد؟", type:"yesno"},
+    {id:"q76", label:"نور اختصاصی پرده سبز و فاصله سوژه از پرده پیش‌بینی شده؟", type:"yesno"},
+    {id:"q77", label:"موتور رندر و نرم‌افزار ترجیحی", type:"radio", options:["Unreal Engine","vMix","Vizrt","disguise","Zero Density","سایر"]},
+    {id:"q78", label:"مشخصات ورک‌استیشن رندر (GPU، CPU، رم، کارت SDI، تعداد خروجی)", type:"textarea"},
+    {id:"q79", label:"کی‌ینگ با سوئیچر یا دستگاه/نرم‌افزار جداگانه؟", type:"radio", options:["سوئیچر","جداگانه","ترکیبی"]},
+    {id:"q80", label:"سوئیچر باید Keyer با Fill/Key و ۱۰ بیت داشته باشد؟", type:"yesno"},
+    {id:"q81", label:"مانیتور تأخیر برای مجری و مهمان لازم است؟", type:"yesno_text", ph:"تعداد"},
+    {id:"q82", label:"UPS اختصاصی برای رندر، سوئیچر و ترکینگ لازم است؟", type:"yesno_text", ph:"ظرفیت"},
+    {id:"q83", label:"اپراتور دکور مجازی و آموزش تیم در بودجه دیده شود؟", type:"yesno"},
+    {id:"q84", label:"دکور مجازی فاز اول یا دوم؟ حداقل نسخه قابل استفاده", type:"text"}
+  ]},
+  { title:"بخش ۹: کنترل، سوئیچینگ و پخش", questions:[
+    {id:"q85", label:"سوئیچر ویدیویی لازم است؟ مدل یا سطح مورد انتظار", type:"yesno_text", ph:"مدل / سطح"},
+    {id:"q86", label:"ضبط داخلی سوئیچر یا ضبط جداگانه؟", type:"radio", options:["داخلی","جداگانه","هر دو"]},
+    {id:"q87", label:"سیستم پخش ویدیو برای کلیپ‌های از پیش آماده لازم است؟", type:"yesno"},
+    {id:"q88", label:"تله‌پرامپتر برای مجری لازم است؟", type:"yesno_text", ph:"تعداد"},
+    {id:"q89", label:"سیستم گرافیک تلویزیونی (CG) لازم است؟", type:"yesno"}
+  ]},
+  { title:"بخش ۱۰: ضبط و ذخیره‌سازی", questions:[
+    {id:"q90", label:"ضبط ISO برای هر دوربین یا خروجی نهایی؟", type:"radio", options:["ISO","خروجی نهایی","هر دو"]},
+    {id:"q91", label:"فرمت و کدک ضبط ترجیحی", type:"radio", options:["ProRes","H.264","H.265","DNxHD","ترکیبی"]},
+    {id:"q92", label:"فضای ذخیره‌سازی مورد نیاز برای هر قسمت", type:"text"},
+    {id:"q93", label:"RAID یا NAS برای آرشیو بلندمدت لازم است؟", type:"yesno_text", ph:"ظرفیت"},
+    {id:"q94", label:"ضبط صدا به صورت Multi-track جداگانه لازم است؟", type:"yesno"}
+  ]},
+  { title:"بخش ۱۱: شبکه، سینک و زمان‌بندی", questions:[
+    {id:"q95", label:"شبکه جداگانه برای تجهیزات صدا و تصویر لازم است؟", type:"yesno"},
+    {id:"q96", label:"سوئیچ شبکه صنعتی یا مدیریت‌شده لازم است؟ تعداد پورت", type:"text"},
+    {id:"q97", label:"سیستم Timecode و Genlock مرکزی لازم است؟", type:"yesno"},
+    {id:"q98", label:"مانیتورینگ مرکزی یا سیستم هشدار خطا لازم است؟", type:"yesno"}
+  ]},
+  { title:"بخش ۱۲: ایمنی و تهویه", questions:[
+    {id:"q99", label:"سیستم اطفای حریق مناسب تجهیزات برقی وجود دارد؟", type:"yesno"},
+    {id:"q100", label:"تهویه اضافی برای خنک‌سازی تجهیزات لازم است؟", type:"yesno"},
+    {id:"q101", label:"کابل‌های برق و صدا از مسیرهای ایمن عبور می‌کنند؟", type:"yesno"},
+    {id:"q102", label:"دسترسی به پریزهای اضطراری و کلید قطع اصلی برق وجود دارد؟", type:"yesno"},
+    {id:"q103", label:"مسیر خروج اضطراری و روشنایی ایمن وجود دارد؟", type:"yesno"},
+    {id:"q104", label:"محدودیت صدا برای ساعات خاص یا همسایگان وجود دارد؟", type:"yesno"}
+  ]},
+  { title:"بخش ۱۳: نیروی انسانی و گردش کار", questions:[
+    {id:"q105", label:"نقش‌های تیم فنی (کارگردان فنی، اپراتور دوربین، صدابردار، نورپرداز، تدوینگر، مسئول پخش)", type:"textarea"},
+    {id:"q106", label:"تیم فنی در استودیو یا اتاق کنترل مجزا؟", type:"radio", options:["استودیو","اتاق کنترل","ترکیبی"]},
+    {id:"q107", label:"آموزش تجهیزات برای تیم داخلی لازم است؟", type:"yesno"}
+  ]},
+  { title:"بخش ۱۴: بودجه، زمان‌بندی و اولویت‌بندی", questions:[
+    {id:"q108", label:"بازه بودجه تقریبی راه‌اندازی استودیو", type:"text"},
+    {id:"q109", label:"تاریخ هدف برای آماده‌سازی استودیو", type:"date"},
+    {id:"q110", label:"راه‌اندازی مرحله‌ای قابل قبول است؟ فاز اول و دوم", type:"yesno_text", ph:"تعریف فازها"},
+    {id:"q111", label:"در صورت محدودیت بودجه، اولویت با کدام بخش است؟", type:"radio", options:["صدا","تصویر","نور","دکور","دکور مجازی","سایر"]},
+    {id:"q112", label:"تجهیزات موجودی که باید در LOM لحاظ شود", type:"yesno_text", ph:"لیست تجهیزات"},
+    {id:"q113", label:"ترجیح خاصی برای برند یا کشور سازنده وجود دارد؟", type:"text"},
+    {id:"q114", label:"گارانتی، خدمات پس از فروش و تأمین قطعات در ایران اهمیت دارد؟", type:"yesno"}
+  ]},
+  { title:"بخش ۱۵: تحویل و خروجی نهایی", questions:[
+    {id:"q115", label:"فرمت تحویل خروجی", type:"radio", options:["MP4 H.264","ProRes","هر دو"]},
+    {id:"q116", label:"زیرنویس فارسی یا انگلیسی بخشی از خروجی است؟", type:"yesno"},
+    {id:"q117", label:"نسخه‌های کوتاه‌شده برای شبکه‌های اجتماعی لازم است؟", type:"yesno"}
+  ]},
+  { title:"بخش ۱۶: پرسش‌های اختصاصی LOM", questions:[
+    {id:"q118", label:"لیست یا فهرست تجهیزات از قبل تهیه شده است؟", type:"yesno_text", ph:"توضیح"},
+    {id:"q119", label:"دسته‌بندی LOM بر اساس چه چیزی باشد؟", type:"radio", options:["اتاق / بخش","نوع تجهیز","مرحله نصب"]},
+    {id:"q120", label:"LOM شامل اقلام مصرفی (کابل اضافه، باتری، کارت حافظه، لامپ یدکی) باشد؟", type:"yesno"},
+    {id:"q121", label:"قیمت‌های تقریبی بازار ایران در LOM درج شود؟", type:"radio", options:["با قیمت","بدون قیمت"]}
+  ]}
+];
+
+const LOM_CATEGORIES = ["تصویر","صدا","نور","دکور فیزیکی","دکور مجازی","برق و تاسیسات","کنترل و سوئیچینگ","ضبط و ذخیره‌سازی","شبکه و سینک","ایمنی و تهویه","سایر"];
+const STORAGE_KEY = "studio_questionnaire_v1";
+let state = { lom: [] };
+let saveTimer = null;
+
+/* ================== HELPERS ================== */
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._t);
+  t._t = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+
+/* ================== RENDER FORM ================== */
+function renderForm(){
+  const root = document.getElementById('formRoot');
+  root.innerHTML = '';
+  SECTIONS.forEach(section => {
+    const sec = document.createElement('div');
+    sec.className = 'section';
+    sec.innerHTML = `<h2>${esc(section.title)}</h2>`;
+    section.questions.forEach(q => {
+      const wrap = document.createElement('div');
+      wrap.className = 'question';
+      const label = document.createElement('label');
+      label.className = 'q-label';
+      label.setAttribute('for', q.id);
+      label.innerHTML = `<span class="qnum">${q.id.replace('q','')}.</span>${esc(q.label)}`;
+      wrap.appendChild(label);
+
+      if (q.type === 'text' || q.type === 'number' || q.type === 'date') {
+        const inp = document.createElement('input');
+        inp.type = q.type; inp.id = q.id; inp.name = q.id;
+        if (q.ph) inp.placeholder = q.ph;
+        if (q.type === 'number') inp.min = 0;
+        inp.addEventListener('input', onInput);
+        wrap.appendChild(inp);
+      } else if (q.type === 'textarea') {
+        const ta = document.createElement('textarea');
+        ta.id = q.id; ta.name = q.id; ta.rows = 3;
+        if (q.ph) ta.placeholder = q.ph;
+        ta.addEventListener('input', onInput);
+        wrap.appendChild(ta);
+      } else if (q.type === 'radio' || q.type === 'yesno') {
+        const opts = q.type === 'yesno' ? ['بله','خیر'] : q.options;
+        wrap.appendChild(buildRadioGroup(q.id, opts));
+      } else if (q.type === 'yesno_text') {
+        wrap.appendChild(buildRadioGroup(q.id, ['بله','خیر']));
+        const extra = document.createElement('div');
+        extra.className = 'extra-input';
+        const txt = document.createElement('input');
+        txt.type = 'text'; txt.id = q.id + '_text'; txt.name = q.id + '_text';
+        txt.placeholder = q.ph || 'توضیح';
+        txt.addEventListener('input', onInput);
+        extra.appendChild(txt);
+        wrap.appendChild(extra);
+      }
+      sec.appendChild(wrap);
+    });
+    root.appendChild(sec);
+  });
+  const total = SECTIONS.reduce((n,s)=>n+s.questions.length,0);
+  document.getElementById('totalCount').textContent = total;
+}
+
+function buildRadioGroup(name, options){
+  const g = document.createElement('div');
+  g.className = 'radio-group';
+  options.forEach((opt,i)=>{
+    const id = `${name}_${i}`;
+    const lbl = document.createElement('label');
+    lbl.className = 'radio-option';
+    const r = document.createElement('input');
+    r.type = 'radio'; r.id = id; r.name = name; r.value = opt;
+    r.addEventListener('change', onInput);
+    const span = document.createElement('span');
+    span.textContent = opt;
+    lbl.appendChild(r); lbl.appendChild(span);
+    g.appendChild(lbl);
+  });
+  return g;
+}
+
+/* ================== LOM ================== */
+function addLomRow(data){
+  state.lom.push(data || {cat:'', name:'', spec:'', qty:'', use:'', phase:'', priority:'', note:''});
+  renderLom();
+  onInput();
+}
+function renderLom(){
+  const body = document.getElementById('lomBody');
+  body.innerHTML = '';
+  state.lom.forEach((row, i) => {
+    const tr = document.createElement('tr');
+    const catOpts = LOM_CATEGORIES.map(c => `<option value="${esc(c)}" ${row.cat===c?'selected':''}>${esc(c)}</option>`).join('');
+    const phaseOpts = ['1','2'].map(p => `<option value="${p}" ${String(row.phase)===p?'selected':''}>${p}</option>`).join('');
+    const prioOpts = ['بالا','متوسط','پایین'].map(p => `<option value="${p}" ${row.priority===p?'selected':''}>${p}</option>`).join('');
+    tr.innerHTML = `
+      <td class="col-num">${i+1}</td>
+      <td><select data-i="${i}" data-f="cat"><option value="">—</option>${catOpts}</select></td>
+      <td><input type="text" data-i="${i}" data-f="name" value="${esc(row.name||'')}"></td>
+      <td><input type="text" data-i="${i}" data-f="spec" value="${esc(row.spec||'')}"></td>
+      <td><input type="number" min="0" data-i="${i}" data-f="qty" value="${esc(row.qty||'')}"></td>
+      <td><input type="text" data-i="${i}" data-f="use" value="${esc(row.use||'')}"></td>
+      <td><select data-i="${i}" data-f="phase"><option value="">—</option>${phaseOpts}</select></td>
+      <td><select data-i="${i}" data-f="priority"><option value="">—</option>${prioOpts}</select></td>
+      <td><input type="text" data-i="${i}" data-f="note" value="${esc(row.note||'')}"></td>
+      <td class="col-actions"><button type="button" class="delete-row-btn" onclick="deleteLomRow(${i})" title="حذف">×</button></td>
+    `;
+    tr.querySelectorAll('[data-f]').forEach(el => {
+      el.addEventListener('input', e => {
+        state.lom[+e.target.dataset.i][e.target.dataset.f] = e.target.value;
+        onInput();
+      });
+      el.addEventListener('change', e => {
+        state.lom[+e.target.dataset.i][e.target.dataset.f] = e.target.value;
+        onInput();
+      });
+    });
+    body.appendChild(tr);
+  });
+}
+function deleteLomRow(i){
+  if (confirm('حذف این ردیف؟')) {
+    state.lom.splice(i,1);
+    renderLom();
+    onInput();
+  }
+}
+
+/* ================== COLLECT / APPLY ================== */
+function collect(){
+  const data = {};
+  SECTIONS.forEach(s => s.questions.forEach(q => {
+    if (q.type === 'radio' || q.type === 'yesno' || q.type === 'yesno_text') {
+      const el = document.querySelector(`input[name="${q.id}"]:checked`);
+      data[q.id] = el ? el.value : '';
+      if (q.type === 'yesno_text') {
+        const t = document.getElementById(q.id + '_text');
+        data[q.id + '_text'] = t ? t.value : '';
+      }
+    } else {
+      const el = document.getElementById(q.id);
+      data[q.id] = el ? el.value : '';
+    }
+  }));
+  data._lom = state.lom;
+  data._meta = { version: '1.0', savedAt: new Date().toISOString() };
+  return data;
+}
+
+function apply(data){
+  SECTIONS.forEach(s => s.questions.forEach(q => {
+    if (q.type === 'radio' || q.type === 'yesno' || q.type === 'yesno_text') {
+      const val = data[q.id];
+      if (val) {
+        document.querySelectorAll(`input[name="${q.id}"]`).forEach(r => { r.checked = (r.value === val); });
+      }
+      if (q.type === 'yesno_text') {
+        const t = document.getElementById(q.id + '_text');
+        if (t) t.value = data[q.id + '_text'] || '';
+      }
+    } else {
+      const el = document.getElementById(q.id);
+      if (el) el.value = data[q.id] || '';
+    }
+  }));
+  state.lom = Array.isArray(data._lom) ? data._lom : [];
+  renderLom();
+  updateProgress();
+}
+
+/* ================== PROGRESS ================== */
+function updateProgress(){
+  let answered = 0, total = 0;
+  SECTIONS.forEach(s => s.questions.forEach(q => {
+    total++;
+    if (q.type === 'radio' || q.type === 'yesno' || q.type === 'yesno_text') {
+      if (document.querySelector(`input[name="${q.id}"]:checked`)) answered++;
+    } else {
+      const el = document.getElementById(q.id);
+      if (el && el.value.trim() !== '') answered++;
+    }
+  }));
+  const pct = total ? Math.round(answered/total*100) : 0;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressPct').textContent = pct + '%';
+  document.getElementById('answeredCount').textContent = answered;
+  document.getElementById('totalCount').textContent = total;
+}
+
+/* ================== INPUT / SAVE ================== */
+function onInput(){
+  updateProgress();
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveLocal, 400);
+}
+function saveLocal(){
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(collect()));
+  } catch(e) { /* ignore quota errors */ }
+}
+function loadLocal(){
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) apply(JSON.parse(raw));
+  } catch(e) { /* ignore */ }
+}
+
+/* ================== EXPORT / IMPORT / CLEAR ================== */
+function exportJSON(){
+  const data = collect();
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  const date = new Date().toISOString().slice(0,10);
+  a.download = `studio-questionnaire-${date}.json`;
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  toast('فایل JSON ذخیره شد');
+}
+function importJSON(ev){
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const data = JSON.parse(e.target.result);
+      apply(data);
+      saveLocal();
+      toast('فایل با موفقیت بارگذاری شد');
+    } catch(err){
+      alert('خطا در خواندن فایل: ' + err.message);
+    }
+  };
+  reader.readAsText(file);
+  ev.target.value = '';
+}
+function clearAll(){
+  if (!confirm('همه پاسخ‌ها و جدول LOM پاک شود؟ این عمل قابل بازگشت نیست.')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  SECTIONS.forEach(s => s.questions.forEach(q => {
+    if (q.type === 'radio' || q.type === 'yesno' || q.type === 'yesno_text') {
+      document.querySelectorAll(`input[name="${q.id}"]`).forEach(r => r.checked = false);
+      if (q.type === 'yesno_text') {
+        const t = document.getElementById(q.id + '_text'); if (t) t.value = '';
+      }
+    } else {
+      const el = document.getElementById(q.id); if (el) el.value = '';
+    }
+  }));
+  state.lom = [];
+  renderLom();
+  updateProgress();
+  toast('فرم پاک شد');
+}
+
+/* ================== INIT ================== */
+renderForm();
+addLomRow(); // یک ردیف خالی اولیه
+loadLocal();
+updateProgress();
+</script>
+</body>
+</html>
